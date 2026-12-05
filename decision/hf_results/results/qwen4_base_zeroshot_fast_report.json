@@ -1,0 +1,258 @@
+{
+  "label": "qwen4_base_zeroshot",
+  "mode": "fast",
+  "temperatures": {
+    "noul": 1.0,
+    "choice": 1.0,
+    "score": 1.0
+  },
+  "latency": {
+    "n_runs": 30,
+    "median_prompt_tokens": 1274,
+    "median_ms": 110.53,
+    "mean_ms": 274.65,
+    "p95_ms": 924.5
+  },
+  "hf_decision_pipeline_verification": {
+    "verified": false,
+    "max_prob_diff": 0.006797,
+    "sample_output": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "confidence": 0.9999992847442627,
+        "probabilities": {
+          "billing": 0.9999995231628418,
+          "technical": 3.689884806590271e-07,
+          "sales": 1.7429780996280897e-07
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.937296625226736,
+        "legend": {
+          "0": "low",
+          "1": "medium",
+          "2": "high"
+        },
+        "confidence": 0.9059449573978782,
+        "probabilities": {
+          "0": 0.010529396124184132,
+          "1": 0.04164456948637962,
+          "2": 0.9478260278701782
+        }
+      },
+      "refund": {
+        "type": "noul",
+        "noul": 0.9999599456787109
+      }
+    }
+  },
+  "composite": {
+    "decision_index_v2_1": 49.695,
+    "index_brier": 0.36627,
+    "weights_covered": 0.85,
+    "sub_scores": {
+      "aa_paperclip": 38.761,
+      "evalsafe_onet": 80.055,
+      "when2call": 69.117,
+      "hle_multichoice": 34.151,
+      "aa_symmetry": 43.801
+    }
+  },
+  "benchmarks": {
+    "aa_paperclip": {
+      "n_docs": 60,
+      "decision_score": 38.761,
+      "brier": 0.44145,
+      "all_pass_rate_pct": 21.67,
+      "per_answer_acc_pct": 90.44,
+      "acc_by_component_pct": {
+        "knockout": 95.0,
+        "criterion_1": 78.33,
+        "criterion_2": 88.33,
+        "criterion_3": 80.0,
+        "band": 58.33,
+        "extraction": 95.67
+      },
+      "eval_secs": 96.9
+    },
+    "evalsafe_onet": {
+      "n": 600,
+      "decision_score": 80.055,
+      "brier": 0.1814,
+      "accuracy_pct": 78.25,
+      "non_decline_accuracy_pct": 78.25,
+      "ece": 0.1511,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.4-0.5",
+          "count": 6,
+          "mean_confidence": 0.4786,
+          "accuracy": 0.4167
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 32,
+          "mean_confidence": 0.5637,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 22,
+          "mean_confidence": 0.6507,
+          "accuracy": 0.6818
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 22,
+          "mean_confidence": 0.7493,
+          "accuracy": 0.6364
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 43,
+          "mean_confidence": 0.8616,
+          "accuracy": 0.6279
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 475,
+          "mean_confidence": 0.9895,
+          "accuracy": 0.8316
+        }
+      ],
+      "eval_secs": 88.7
+    },
+    "when2call": {
+      "n": 375,
+      "decision_score": 69.117,
+      "brier": 0.25767,
+      "accuracy_pct": 64.0,
+      "non_decline_accuracy_pct": 64.0,
+      "ece": 0.25991,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.3-0.4",
+          "count": 2,
+          "mean_confidence": 0.3954,
+          "accuracy": 0.75
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 11,
+          "mean_confidence": 0.4672,
+          "accuracy": 0.1364
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 16,
+          "mean_confidence": 0.5599,
+          "accuracy": 0.3125
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 22,
+          "mean_confidence": 0.6486,
+          "accuracy": 0.2273
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 31,
+          "mean_confidence": 0.746,
+          "accuracy": 0.4516
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 35,
+          "mean_confidence": 0.849,
+          "accuracy": 0.3429
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 258,
+          "mean_confidence": 0.9847,
+          "accuracy": 0.7791
+        }
+      ],
+      "eval_secs": 42.2
+    },
+    "hle_multichoice": {
+      "n": 509,
+      "decision_score": 34.151,
+      "brier": 0.47317,
+      "accuracy_pct": 11.0,
+      "non_decline_accuracy_pct": 15.62,
+      "ece": 0.65121,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.2-0.3",
+          "count": 2,
+          "mean_confidence": 0.2726,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 12,
+          "mean_confidence": 0.3572,
+          "accuracy": 0.1667
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 21,
+          "mean_confidence": 0.4666,
+          "accuracy": 0.2381
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 38,
+          "mean_confidence": 0.5533,
+          "accuracy": 0.1579
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 32,
+          "mean_confidence": 0.6475,
+          "accuracy": 0.125
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 44,
+          "mean_confidence": 0.7502,
+          "accuracy": 0.0682
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 55,
+          "mean_confidence": 0.8496,
+          "accuracy": 0.2364
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 165,
+          "mean_confidence": 0.9708,
+          "accuracy": 0.1394
+        }
+      ],
+      "non_hallucination_rate_pct": 30.97,
+      "decline_rate_pct": 27.5,
+      "eval_secs": 59.7
+    },
+    "aa_symmetry": {
+      "n_groups": 120,
+      "symmetry_score": 43.801,
+      "all_pass_perm_rate_pct": 24.17,
+      "consistent_top_pct": 54.17,
+      "by_family": {
+        "options_in_state": 35.44,
+        "options_reworded": 61.21,
+        "question_negated": 34.76
+      },
+      "eval_secs": 53.2
+    }
+  },
+  "total_eval_secs": 395.8
+}

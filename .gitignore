@@ -1,0 +1,32 @@
+# Python / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# Model weights & caches
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+outputs/
+checkpoints/
+
+# Large local datasets & gated eval suites (never redistribute cais/hle)
+baseline/
+data/
+decision/.cache/
+decision/adapters/
+decision/hf_results/.cache/
+decision/eval_data/
+decision/train_data/
+decision/hf_results/results/logits_*/hle_multichoice_fast.json
+
+# Local unrelated experiments (kept locally, excluded from public repo)
+/src/
+/benchmarks/
+/qwen4_meta/

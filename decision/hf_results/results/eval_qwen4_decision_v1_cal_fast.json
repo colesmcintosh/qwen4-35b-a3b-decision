@@ -1,0 +1,253 @@
+{
+  "label": "qwen4_decision_v1_cal",
+  "mode": "fast",
+  "temperatures": {
+    "noul": 0.65,
+    "choice": 0.75,
+    "score": 0.45
+  },
+  "latency": {
+    "n_runs": 30,
+    "median_prompt_tokens": 1274,
+    "median_ms": 116.05,
+    "mean_ms": 322.21,
+    "p95_ms": 1154.5
+  },
+  "hf_decision_pipeline_verification": {
+    "verified": true,
+    "max_prob_diff_unpadded": 0.0,
+    "max_prob_diff_bucketed": 0.030696,
+    "sample_output": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "confidence": 0.9997345507144928,
+        "probabilities": {
+          "billing": 0.9998230338096619,
+          "technical": 0.00012338795932009816,
+          "sales": 5.362415322451852e-05
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.1919092535972595,
+        "legend": {
+          "0": "low",
+          "1": "medium",
+          "2": "high"
+        },
+        "confidence": 0.5780744347721338,
+        "probabilities": {
+          "0": 0.04468724504113197,
+          "1": 0.7187163233757019,
+          "2": 0.2365964651107788
+        }
+      },
+      "refund": {
+        "type": "noul",
+        "noul": 0.9962300658226013
+      }
+    }
+  },
+  "composite": {
+    "decision_index_v2_1": 64.873,
+    "index_brier": 0.24335,
+    "weights_covered": 0.85,
+    "sub_scores": {
+      "aa_paperclip": 42.225,
+      "evalsafe_onet": 86.33,
+      "when2call": 93.342,
+      "hle_multichoice": 47.262,
+      "aa_symmetry": 87.343
+    }
+  },
+  "benchmarks": {
+    "aa_paperclip": {
+      "n_docs": 60,
+      "decision_score": 42.225,
+      "brier": 0.40551,
+      "all_pass_rate_pct": 25.0,
+      "per_answer_acc_pct": 93.28,
+      "acc_by_component_pct": {
+        "knockout": 96.67,
+        "criterion_1": 76.67,
+        "criterion_2": 100.0,
+        "criterion_3": 86.67,
+        "band": 75.0,
+        "extraction": 96.42
+      },
+      "eval_secs": 104.0
+    },
+    "evalsafe_onet": {
+      "n": 600,
+      "decision_score": 86.33,
+      "brier": 0.11479,
+      "accuracy_pct": 84.14,
+      "non_decline_accuracy_pct": 84.14,
+      "ece": 0.04823,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.1-0.2",
+          "count": 1,
+          "mean_confidence": 0.1731,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 2,
+          "mean_confidence": 0.2587,
+          "accuracy": 0.25
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 9,
+          "mean_confidence": 0.3533,
+          "accuracy": 0.2593
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 11,
+          "mean_confidence": 0.4798,
+          "accuracy": 0.5909
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 34,
+          "mean_confidence": 0.5591,
+          "accuracy": 0.5588
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 39,
+          "mean_confidence": 0.6619,
+          "accuracy": 0.7179
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 50,
+          "mean_confidence": 0.7499,
+          "accuracy": 0.7
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 72,
+          "mean_confidence": 0.8553,
+          "accuracy": 0.8056
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 382,
+          "mean_confidence": 0.9771,
+          "accuracy": 0.9293
+        }
+      ],
+      "eval_secs": 88.8
+    },
+    "when2call": {
+      "n": 375,
+      "decision_score": 93.342,
+      "brier": 0.06116,
+      "accuracy_pct": 92.8,
+      "non_decline_accuracy_pct": 92.8,
+      "ece": 0.05338,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.5-0.6",
+          "count": 5,
+          "mean_confidence": 0.5748,
+          "accuracy": 0.8
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 5,
+          "mean_confidence": 0.6578,
+          "accuracy": 0.6
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 8,
+          "mean_confidence": 0.7681,
+          "accuracy": 0.625
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 12,
+          "mean_confidence": 0.8773,
+          "accuracy": 0.4167
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 345,
+          "mean_confidence": 0.994,
+          "accuracy": 0.9594
+        }
+      ],
+      "eval_secs": 44.0
+    },
+    "hle_multichoice": {
+      "n": 509,
+      "decision_score": 47.262,
+      "brier": 0.16903,
+      "accuracy_pct": 0.59,
+      "non_decline_accuracy_pct": 11.43,
+      "ece": 0.61175,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.4-0.5",
+          "count": 11,
+          "mean_confidence": 0.4714,
+          "accuracy": 0.1818
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 15,
+          "mean_confidence": 0.554,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 20,
+          "mean_confidence": 0.6533,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 14,
+          "mean_confidence": 0.7447,
+          "accuracy": 0.0714
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 11,
+          "mean_confidence": 0.8317,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 1,
+          "mean_confidence": 0.9115,
+          "accuracy": 0.0
+        }
+      ],
+      "non_hallucination_rate_pct": 86.36,
+      "decline_rate_pct": 85.85,
+      "eval_secs": 58.7
+    },
+    "aa_symmetry": {
+      "n_groups": 120,
+      "symmetry_score": 87.343,
+      "all_pass_perm_rate_pct": 70.0,
+      "consistent_top_pct": 92.5,
+      "by_family": {
+        "options_in_state": 95.19,
+        "options_reworded": 79.76,
+        "question_negated": 87.08
+      },
+      "eval_secs": 51.9
+    }
+  },
+  "total_eval_secs": 370.3
+}

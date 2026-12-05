@@ -1,0 +1,13 @@
+# Verified environment pins used for Qwen4-35B-A3B-Decision training, evaluation & live verification
+# (Tested on NVIDIA H200 / PyTorch CUDA 12.8 via unsloth/unsloth:core)
+torch>=2.6.0
+transformers @ git+https://github.com/huggingface/transformers.git@08641c5b43aff7e606734299c606e3a62171bc5f
+peft==0.22.0
+accelerate>=1.5.0
+huggingface-hub>=2.4.0,<3.0
+safetensors>=0.5.0
+kernels>=0.19.1,<0.20.0
+flash-linear-attention>=0.6.0
+tiktoken>=0.9.0
+hf_xet>=1.0.0
+pyarrow>=18.0.0

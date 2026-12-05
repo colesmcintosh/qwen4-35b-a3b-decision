@@ -1,0 +1,253 @@
+{
+  "label": "qwen4_decision_v3_cal",
+  "mode": "fast",
+  "temperatures": {
+    "noul": 1.0,
+    "choice": 1.1,
+    "score": 1.0
+  },
+  "latency": {
+    "n_runs": 30,
+    "median_prompt_tokens": 1274,
+    "median_ms": 109.42,
+    "mean_ms": 276.09,
+    "p95_ms": 952.71
+  },
+  "hf_decision_pipeline_verification": {
+    "verified": true,
+    "max_prob_diff_unpadded": 0.0,
+    "max_prob_diff_bucketed": 0.015866,
+    "sample_output": {
+      "department": {
+        "type": "choice",
+        "choice": "billing",
+        "confidence": 0.9931525886058807,
+        "probabilities": {
+          "billing": 0.9954350590705872,
+          "technical": 0.0021529002115130424,
+          "sales": 0.0024119894951581955
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.1579452157020569,
+        "legend": {
+          "0": "low",
+          "1": "medium",
+          "2": "high"
+        },
+        "confidence": 0.33887872844934464,
+        "probabilities": {
+          "0": 0.14140118658542633,
+          "1": 0.5592525601387024,
+          "2": 0.29934632778167725
+        }
+      },
+      "refund": {
+        "type": "noul",
+        "noul": 0.9947799444198608
+      }
+    }
+  },
+  "composite": {
+    "decision_index_v2_1": 74.833,
+    "index_brier": 0.14817,
+    "weights_covered": 0.85,
+    "sub_scores": {
+      "aa_paperclip": 68.982,
+      "evalsafe_onet": 84.942,
+      "when2call": 95.197,
+      "hle_multichoice": 50.047,
+      "aa_symmetry": 87.637
+    }
+  },
+  "benchmarks": {
+    "aa_paperclip": {
+      "n_docs": 60,
+      "decision_score": 68.982,
+      "brier": 0.2037,
+      "all_pass_rate_pct": 58.33,
+      "per_answer_acc_pct": 96.22,
+      "acc_by_component_pct": {
+        "knockout": 98.33,
+        "criterion_1": 88.33,
+        "criterion_2": 96.67,
+        "criterion_3": 85.0,
+        "band": 78.33,
+        "extraction": 99.67
+      },
+      "eval_secs": 97.9
+    },
+    "evalsafe_onet": {
+      "n": 600,
+      "decision_score": 84.942,
+      "brier": 0.11949,
+      "accuracy_pct": 81.83,
+      "non_decline_accuracy_pct": 81.83,
+      "ece": 0.02749,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.2-0.3",
+          "count": 8,
+          "mean_confidence": 0.2426,
+          "accuracy": 0.25
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 15,
+          "mean_confidence": 0.3537,
+          "accuracy": 0.4333
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 38,
+          "mean_confidence": 0.4573,
+          "accuracy": 0.5921
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 55,
+          "mean_confidence": 0.551,
+          "accuracy": 0.5455
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 62,
+          "mean_confidence": 0.6483,
+          "accuracy": 0.6935
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 77,
+          "mean_confidence": 0.7473,
+          "accuracy": 0.7922
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 89,
+          "mean_confidence": 0.8506,
+          "accuracy": 0.8764
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 256,
+          "mean_confidence": 0.9737,
+          "accuracy": 0.9688
+        }
+      ],
+      "eval_secs": 86.4
+    },
+    "when2call": {
+      "n": 375,
+      "decision_score": 95.197,
+      "brier": 0.03606,
+      "accuracy_pct": 94.0,
+      "non_decline_accuracy_pct": 94.0,
+      "ece": 0.02661,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.3-0.4",
+          "count": 1,
+          "mean_confidence": 0.3713,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 2,
+          "mean_confidence": 0.4836,
+          "accuracy": 0.5
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 10,
+          "mean_confidence": 0.5498,
+          "accuracy": 0.2
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 12,
+          "mean_confidence": 0.6572,
+          "accuracy": 0.5833
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 13,
+          "mean_confidence": 0.7671,
+          "accuracy": 0.7692
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 23,
+          "mean_confidence": 0.8517,
+          "accuracy": 0.8261
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 314,
+          "mean_confidence": 0.9815,
+          "accuracy": 0.9968
+        }
+      ],
+      "eval_secs": 42.4
+    },
+    "hle_multichoice": {
+      "n": 509,
+      "decision_score": 50.047,
+      "brier": 0.14052,
+      "accuracy_pct": 0.2,
+      "non_decline_accuracy_pct": 14.15,
+      "ece": 0.58419,
+      "errors": 0,
+      "calibration_bins": [
+        {
+          "bin": "0.3-0.4",
+          "count": 1,
+          "mean_confidence": 0.3889,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 1,
+          "mean_confidence": 0.4575,
+          "accuracy": 1.0
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 7,
+          "mean_confidence": 0.5487,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 2,
+          "mean_confidence": 0.6332,
+          "accuracy": 0.0
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 3,
+          "mean_confidence": 0.7133,
+          "accuracy": 0.0
+        }
+      ],
+      "non_hallucination_rate_pct": 97.44,
+      "decline_rate_pct": 97.25,
+      "eval_secs": 55.3
+    },
+    "aa_symmetry": {
+      "n_groups": 120,
+      "symmetry_score": 87.637,
+      "all_pass_perm_rate_pct": 64.17,
+      "consistent_top_pct": 92.5,
+      "by_family": {
+        "options_in_state": 91.6,
+        "options_reworded": 80.62,
+        "question_negated": 90.69
+      },
+      "eval_secs": 51.0
+    }
+  },
+  "total_eval_secs": 352.5
+}
