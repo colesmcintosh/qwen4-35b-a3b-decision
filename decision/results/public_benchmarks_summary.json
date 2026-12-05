@@ -149,7 +149,7 @@
         "non_hallucination_rate_pct": 86.36,
         "decline_rate_pct": 85.85
       },
-      "latency_p50_ms": 116.0,
+      "latency_p50_ms": 116.05,
       "median_prompt_tokens": 1274,
       "temperatures": {
         "noul": 0.65,
